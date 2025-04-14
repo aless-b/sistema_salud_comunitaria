@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promedio de Comidas por Estado</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="consultas.css" />
+</head>
+<body>
+  <h2>Promedio de Comidas al Día por Estado</h2>
+  <canvas id="graficaComidas" width="400" height="200"></canvas>
+
+  <script>
+    // Obtiene los datos del servidor
+    fetch('/promedio-comidas')
+      .then(response => response.json())
+      .then(data => {
+        // Extrae los estados y promedios de los datos
+        const estados = data.map(item => item.estado);
+        const promedioComidas = data.map(item => item.promedio_comidas);
+
+        // Configura la gráfica
+        const ctx = document.getElementById('graficaComidas').getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: estados, // Etiquetas (estados)
+            datasets: [{
+              label: 'Promedio de Comidas al Día',
+              data: promedioComidas, // Datos (promedios de comidas)
+              backgroundColor: 'rgba(75, 192, 192, 0.2)',
+              borderColor: 'rgba(75, 192, 192, 1)',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                display: true,
+                position: 'top',
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      })
+      .catch(error => console.error('Error al obtener los datos:', error));
+  </script>
+</body>
+
+<body>
+    <h1 style="text-align: center;">Comidas Promedio por Estado</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Estado</th>
+          <th>Comidas Promedio</th>
+        </tr>
+      </thead>
+      <tbody id="tablaComidas"></tbody>
+    </table>
+
+  <script>
+    // Llamar al endpoint para obtener datos
+    fetch('/promedio-comidas')
+      .then(response => response.json())
+      .then(data => {
+        const tabla = document.getElementById('tablaComidas');
+        data.forEach(item => {
+          const fila = `<tr>
+                          <td>${item.estado}</td>
+                          <td>${item.promedio_comidas}</td>
+                        </tr>`;
+          tabla.innerHTML += fila;
+        });
+      })
+      .catch(error => console.error('Error al obtener los datos:', error));
+  </script>
+  <div class="back-button">
+    <a href="/submenu.html">Volver</a>
+  </div>
+</body>
+<style>
+    table {
+      width: 60%;
+      margin: auto;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</html>

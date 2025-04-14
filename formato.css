@@ -1,0 +1,128 @@
+body { 
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #f4f9fc 20%,#d8f1fc, #cff0ff , #c2ebfd 100%); 
+    margin-top: 30px;
+    margin-bottom: 40px;
+    min-height: 100vh;
+}
+
+nav {
+    width: 40%;
+    max-width: 300px;
+}
+
+main {
+    padding-top: 20px;
+    display: flex;
+    /* Se apilan verticalmente y se centran los elementos dentro del main*/
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #749ea5;
+    font-weight: 900;
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+h2{
+    color:#1a3b5d;
+    text-align: center;
+}
+
+form {
+    width: 100%;
+    max-width: 700px;
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-container input {
+    flex: 100%; 
+    padding: 10px;
+    min-width: 400px; /* Mínimo ancho, para evitar inputs muy pequeños */
+    box-sizing: border-box;
+}
+
+fieldset {
+    border: 1px solid #b2d0e1;
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+legend {
+    color: #085a8d;
+    font-weight: bold;
+    padding: 0 5px;
+    font-size: 1.3em;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #1a3b5d;
+    font-weight: bold;
+}
+
+input, select {
+    font-size: 16px;
+    padding: 10px;
+    border: 1px solid #b2d0e1;
+    border-inline: 2px solid #b2d0e1;
+    border-radius: 20px;
+  
+    max-width: 500px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+    box-shadow: #cff0ff 0px 10px 10px -5px;
+    
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #ffb546;
+    box-shadow: 0 4px 8px rgba(255, 181, 70, 0.3);
+}
+
+
+button {
+    display: block;
+    margin: 20px auto 0;
+    width: 50%;
+    max-width: 200px;
+    padding: 12px;
+    font-size: 18px;
+    color: #ffffff;
+    background: #74a1a8;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+    background-color:#f0c483;
+    color:#1a3b5d;
+    transform: scale(1.03);
+}
+
+
+/* Estilos de formulario responsivo */
+@media (max-width: 600px) {
+    form {
+        width: 90%;
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+  

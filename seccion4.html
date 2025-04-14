@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sección 3.1</title>
+    <link rel="stylesheet" href="formato.css" />
+  </head>
+  <body>
+    <main>
+        <h1>Sección 4</h1>
+        <h2>Alimentación</h2>
+        <form id="seccion4" onsubmit="enviarDatosAlimentacion(event)">
+          <fieldset>
+            <legend>HÁBITOS ALIMENTICIOS</legend>
+
+            <label for="frutas_verduras">Frutas y verduras:
+                <select id="frutas_verduras" name="frutas_verduras" required>
+                    <option value="">(seleccione uno)</option>
+                    <option value="NO LOS CONSUME">NO LOS CONSUME</option>
+                    <option value="UNA POR SEMANA">UNA POR SEMANA</option>
+                    <option value="DOS POR SEMANA">DOS POR SEMANA</option>
+                    <option value="TRES POR SEMANA">TRES POR SEMANA</option>
+                    <option value="CUATRO POR SEMANA">CUATRO POR SEMANA</option>
+                    <option value="CINCO POR SEMANA">CINCO POR SEMANA</option>
+                    <option value="SEIS POR SEMANA">SEIS POR SEMANA</option>
+                    <option value="SIETE POR SEMANA">SIETE POR SEMANA</option>
+                </select>
+              </label>
+              
+              <label for="cereales">Cereales:
+                <select id="cereales" name="cereales" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="NO LOS CONSUME">NO LOS CONSUME</option>
+                  <option value="UNA POR SEMANA">UNA POR SEMANA</option>
+                  <option value="DOS POR SEMANA">DOS POR SEMANA</option>
+                  <option value="TRES POR SEMANA">TRES POR SEMANA</option>
+                  <option value="CUATRO POR SEMANA">CUATRO POR SEMANA</option>
+                  <option value="CINCO POR SEMANA">CINCO POR SEMANA</option>
+                  <option value="SEIS POR SEMANA">SEIS POR SEMANA</option>
+                  <option value="SIETE POR SEMANA">SIETE POR SEMANA</option>
+                </select>
+              </label>
+
+              <label for="leguminosas">Leguminosas y origen animal:
+                <select id="leguminosas" name="leguminosas" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="NO LOS CONSUME">NO LOS CONSUME</option>
+                  <option value="UNA POR SEMANA">UNA POR SEMANA</option>
+                  <option value="DOS POR SEMANA">DOS POR SEMANA</option>
+                  <option value="TRES POR SEMANA">TRES POR SEMANA</option>
+                  <option value="CUATRO POR SEMANA">CUATRO POR SEMANA</option>
+                  <option value="CINCO POR SEMANA">CINCO POR SEMANA</option>
+                  <option value="SEIS POR SEMANA">SEIS POR SEMANA</option>
+                  <option value="SIETE POR SEMANA">SIETE POR SEMANA</option>
+                </select>
+              </label> 
+
+              <label for="garrafon">Garrafones de agua consumidos a la semana:
+                <select id="garrafon" name="garrafon" required>
+                    <option value="">(seleccione uno)</option>
+                    <option value="1 O menos">1 O menos</option>
+                    <option value="DE 2 A 3">DE 2 A 3</option>
+                    <option value="DE 4 A 5">DE 4 A 5</option>
+                    <option value="MAS DE 5">MAS DE 5</option>
+                    <option value="NA">NA</option>
+                </select>
+              </label> 
+
+            <label for="comidas">Número de comidas al día: <input id="comidas" name="comidas" type="number" required></label>
+
+            <label for="comer_tele">Comen viendo televisión:
+              <select id="comer_tele" name="comer_tele" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="SIEMPRE">SIEMPRE</option>
+                  <option value="A VECES">A VECES</option>
+                  <option value="CASI NUNCA">CASI NUNCA</option>
+                  <option value="NUNCA">NUNCA</option>
+              </select>
+            </label> 
+
+            <label for="comer_reunion">Se reunen para comer:
+              <select id="comer_reunion" name="comer_reunion" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="SIEMPRE">SIEMPRE</option>
+                  <option value="A VECES">A VECES</option>
+                  <option value="CASI NUNCA">CASI NUNCA</option>
+                  <option value="NUNCA">NUNCA</option>
+              </select>
+            </label>
+
+            <label for="comer_colaciones">Consumen colaciones:
+              <select id="comer_colaciones" name="comer_colaciones" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="SIEMPRE">SIEMPRE</option>
+                  <option value="A VECES">A VECES</option>
+                  <option value="CASI NUNCA">CASI NUNCA</option>
+                  <option value="NUNCA">NUNCA</option>
+              </select>
+            </label>
+
+            <label for="comida_fuerte">Comida más fuerte:
+              <select id="comida_fuerte" name="comida_fuerte" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="ALMUERZO">ALMUERZO</option>
+                  <option value="COMIDA">COMIDA</option>
+                  <option value="CENA">CENA</option>
+                  <option value="CON IGUALES DE FUERTES">CON IGUALES DE FUERTES</option>
+                  <option value="SON IGUAL DE LIGERAS">SON IGUAL DE LIGERAS</option>
+              </select>
+            </label> 
+
+          </fieldset>
+          <button type="submit">Enviar</button>
+        </form>
+        <script>
+          async function enviarDatosAlimentacion(event) {
+            event.preventDefault();
+            const alimentacionData = [];
+
+            const frutas_verduras = document.getElementById(`frutas_verduras`).value;
+            const cereales = document.getElementById(`cereales`).value;
+            const leguminosas = document.getElementById(`leguminosas`).value;
+            const garrafon = document.getElementById(`garrafon`).value;
+            const comidas = document.getElementById(`comidas`).value;
+            const comer_tele = document.getElementById(`comer_tele`).value;
+            const comer_reunion = document.getElementById(`comer_reunion`).value;
+            const comer_colaciones = document.getElementById(`comer_colaciones`).value;
+            const comida_fuerte = document.getElementById(`comida_fuerte`).value;
+            const id = await obtenerId();
+
+            alimentacionData.push({
+              frutas_verduras: frutas_verduras,
+              cereales: cereales, 
+              leguminosas: leguminosas, 
+              garrafon: garrafon, 
+              comidas: comidas,
+              comer_tele: comer_tele, 
+              comer_reunion: comer_reunion, 
+              comer_colaciones: comer_colaciones, 
+              comida_fuerte: comida_fuerte, 
+              id: id
+            });
+            fetch('/guardar_habitos', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ alimentacion: alimentacionData }) // Incluye el ID aquí
+          })
+          .then(response => response.text())
+          .then(data => {
+            console.log('Respuesta del servidor:', data);
+            window.location.href = '/seccion5.html';
+          })
+          .catch(error => {
+            console.error('Error al enviar los datos:', error);
+          });
+          }
+          
+          async function obtenerId() {
+            try {
+              const response = await fetch('/obtener_id', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                }
+              });
+  
+              if (!response.ok) {
+                throw new Error('Error al obtener el ID');
+              }
+  
+              const data = await response.json();
+              return data.id; // Devuelve el id obtenido
+            } catch (error) {
+              console.error('Error en la consulta de ID:', error);
+              return null; // Devuelve null si hay un error
+            }
+          }
+
+
+          
+        </script>
+        
+
+    </main>
+  </body>
+</html>

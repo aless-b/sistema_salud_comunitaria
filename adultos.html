@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porcentaje de Vacunados</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="consultas.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    table {
+      width: 60%;
+      margin: auto;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Porcentaje de Vacunados</h1>
+
+<!-- Tabla para mostrar los datos -->
+<table>
+  <thead>
+    <tr>
+      <th>Vacunados</th>
+      <th>Total</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+  </thead>
+  <tbody id="tablaPorcentaje">
+    <!-- Los datos se llenarán dinámicamente -->
+  </tbody>
+</table>
+
+<!-- Gráfica para visualizar los datos -->
+<h1 style="margin-top: 40px;">Gráfica de Porcentaje de Vacunados</h1>
+<canvas id="graficaVacunados" width="400" height="200"></canvas>
+
+<script>
+  // Función para obtener datos del backend y renderizar en tabla y gráfica
+  fetch('/porcentaje_adultos_vacunados')
+    .then(response => response.json())
+    .then(data => {
+      // Procesar datos
+      const vacunados = data[0]?.vacunados || 0;
+      const total = data[0]?.total || 0;
+      const porcentaje = total > 0 ? ((vacunados / total) * 100).toFixed(2) : 0;
+
+      // Llenar la tabla
+      const tabla = document.getElementById('tablaPorcentaje');
+      const fila = `
+        <tr>
+          <td>${vacunados}</td>
+          <td>${total}</td>
+          <td>${porcentaje}</td>
+        </tr>`;
+      tabla.innerHTML = fila;
+
+      // Renderizar la gráfica
+      const ctx = document.getElementById('graficaVacunados').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Vacunados', 'No Vacunados'],
+          datasets: [{
+            data: [vacunados, total - vacunados],
+            backgroundColor: ['rgba(75, 192, 192, 0.6)', 'rgba(255, 99, 132, 0.6)'],
+            borderColor: ['rgba(75, 192, 192, 1)', 'rgba(255, 99, 132, 1)'],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+            }
+          }
+        }
+      });
+    })
+    .catch(error => console.error('Error al obtener los datos:', error));
+</script>
+<div class="back-button">
+    <a href="/submenu.html">Volver</a>
+  </div>
+</body>
+</html>

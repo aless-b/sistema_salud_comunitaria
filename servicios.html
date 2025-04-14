@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pobreza y Servicios Básicos</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="consultas.css" />
+</head>
+<body>
+  <h2 style="text-align: center;">Relación entre Pobreza y Servicios Básicos</h2>
+  <canvas id="graficaPobrezaServicios" width="400" height="200"></canvas>
+  <h1 style="text-align: center;">Datos de Servicios Básicos y Pobreza</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Fuente de Agua</th>
+        <th>Tipo de Combustible</th>
+        <th>Manejo de Desechos</th>
+        <th>Casos de Pobreza</th>
+      </tr>
+    </thead>
+    <tbody id="tablaPobrezaServicios"></tbody>
+  </table>
+
+  <script>
+    // Llamar al endpoint para obtener datos
+    fetch('/pobreza_servicios')
+      .then(response => response.json())
+      .then(data => {
+        // Preparar datos para la gráfica
+        const servicios = data.map(item => 
+        `${item.FuenteAgua} | ${item.TipoCombustible} | ${item.ManejoDesechos}`
+        );
+        const casosPobreza = data.map(item => item.CasosPobreza);
+
+        // Crear gráfica
+        const ctx = document.getElementById('graficaPobrezaServicios').getContext('2d');
+        new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: servicios.map(label => label.split('|').join('\n')), // Dividir etiquetas en líneas
+            datasets: [{
+            label: 'Casos de Pobreza',
+            data: casosPobreza,
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+            legend: {
+                display: true,
+                position: 'top',
+            }
+            },
+            scales: {
+            y: {
+                beginAtZero: true
+            },
+            x: {
+                ticks: {
+                autoSkip: false, // Mostrar todas las etiquetas
+                callback: function(value) {
+                    // Ajustar la longitud de las etiquetas con salto de línea
+                    return this.getLabelForValue(value).split('\n');
+                }
+                }
+            }
+            }
+        }
+        });
+
+
+        // Llenar tabla
+        const tabla = document.getElementById('tablaPobrezaServicios');
+        data.forEach(item => {
+          const fila = `
+            <tr>
+              <td>${item.FuenteAgua}</td>
+              <td>${item.TipoCombustible}</td>
+              <td>${item.ManejoDesechos}</td>
+              <td>${item.CasosPobreza}</td>
+            </tr>`;
+          tabla.innerHTML += fila;
+        });
+      })
+      .catch(error => console.error('Error al obtener los datos:', error));
+  </script>
+  <div class="back-button">
+    <a href="/submenu.html">Volver</a>
+  </div>
+</body>
+</html>

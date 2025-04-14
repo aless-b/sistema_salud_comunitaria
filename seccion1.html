@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sección 1</title>
+    <link rel="stylesheet" href="formato.css" />
+  </head>
+  <body>
+    <main>
+        <h1>Sección 1</h1>
+
+        <form id="seccion1" action="/submit-form" method="post">
+        <fieldset>
+            <legend>Datos de identificación</legend>
+            <label for="jurisdiccion">Jurisdicción sanitaria:
+                <select id="jurisdiccion" name="jurisdiccion" required>
+                    <option value="">(seleccione uno)</option>
+                    <option value="AGS, SAN FCO. DE LOS ROMO, EL LLANO, JESUS MARIA">AGS, SAN FCO. DE LOS ROMO, EL LLANO, JESUS MARIA</option>
+                    <option value="ASIENTOS, COSIO, PABELLON DE ARTEAGA, RINCÓN DE ROMOS, SAN JOSÉ DE GRACIA, TEPEZALÁ">ASIENTOS, COSIO, PABELLON DE ARTEAGA, RINCÓN DE ROMOS, SAN JOSÉ DE GRACIA, TEPEZALÁ</option>
+                    <option value="CALVILLO">CALVILLO</option>
+                    <option value="OTRA">OTRA</option>
+                </select>
+            </label>
+            <label for="responsable">Responsable de Familia:
+                <select id="responsable" name="responsable" required>
+                    <option value="">(seleccione uno)</option>
+                    <option value="PADRE">PADRE</option>
+                    <option value="MADRE">MADRE</option>
+                    <option value="HIJO">HIJO</option>
+                    <option value="OTRO">OTRO</option>
+                    <option value="MÁS DE UNO">MÁS DE UNO</option>
+                </select>
+            </label>
+            </fieldset>
+
+        <fieldset>
+            <legend>Datos familiares</legend>
+            <label for="estado">Estado:
+                <select id="estado" name="estado" required>
+                    <option value="">(seleccione uno)</option>
+                </select>
+            </label>
+            <label for="municipio">Municipio:
+                <select id="municipio" name="municipio" required>
+                    <option value="">(seleccione uno)</option>
+                </select>
+            </label>
+            
+            <label for="calle">Calle: <input id="calle" name="calle" type="text" placeholder="Ignacio Zaragoza" required/></label>
+            <label for="exterior">Numero exterior: <input id="exterior" name="exterior" type="number" required/></label>
+            <label for="manzana">Numero de manzana: <input id="manzana" name="manzana" type="number" required/></label>
+
+            <label for="conformacion">Conformación familiar:
+                <select id="conformacion" name="conformacion" required>
+                    <option value="">(seleccione uno)</option>
+                    <option value="NUCLEAR">NUCLEAR</option>
+                    <option value="EXTENSA">EXTENSA</option>
+                    <option value="RECONSTRUIDA">RECONSTRUIDA</option>
+                    <option value="DE UN PORGENITOR">DE UN PORGENITOR</option>
+                    <option value="ADOPTIVA">ADOPTIVA</option>
+                    <option value="LAZOS AFECTIVOS">LAZOS AFECTIVOS</option>
+                    <option value="PAREJAS DEL MISMO SEXO">PAREJAS DEL MISMO SEXO</option>
+                    <option value="DE UN SOLO INTEGRANTE">DE UN SOLO INTEGRANTE</option>
+                </select>
+            </label>
+
+            <label for="integrantes">Numero de integrantes: <input id="integrantes" name="integrantes" type="number" required/></label>
+
+            <label for="procedencia">Lugar de procedencia: 
+                <select id="procedencia" name="procedencia" required>
+                    <option value="">(seleccione uno)</option>
+                </select>
+            </label>
+
+            <label for="religion">Religion: <input id="religion" name="religion" type="text" required/></label>
+            <label for="ss">Seguridad social: <input id="ss" name="ss" type="text" placeholder="IMSS" required/></label>
+
+            <label for="dinero">Ingreso mensual familiar total:
+                <select id="dinero" name="dinero" required>
+                    <option value="">(seleccione uno)</option>
+                    <option value="MENOS DE 2,000">MENOS DE 2,000</option>
+                    <option value="2,001 - 3,000">2,001 - 3,000</option>
+                    <option value="3,001 - 4,000">3,001 - 4,000</option>
+                    <option value="4,001 - 5,000">4,001 - 5,000</option>
+                    <option value="5,001 - 6,000">5,001 - 6,000</option>
+                    <option value="6,001 - 7,000">6,001 - 7,000</option>
+                    <option value="7,001 - 8,000">7,001 - 8,000</option>
+                    <option value="MÁS DE 8,000">MÁS DE 8,000</option>
+                    <option value="NO INFO">NO INFO</option>
+                </select>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Emigración</legend>
+            <label for="no_emigrados">Número de familiares emigrados: <input id="no_emigrados" name="no_emigrados" type="number" required/></label>
+            
+            <label for="lugar_emigrados">Lugar de emigración:
+                <select id="lugar_emigrados" name="lugar_emigrados" required>
+                    <option value="">(seleccione uno)</option>
+                </select>
+            </label>
+
+            <label for="motivo">Motivo de emigración: <input id="motivo", name="motivo" type="text" required></label>
+        </fieldset>
+
+        <button type="submit">Enviar</button>
+        </form>
+        <script src="estados-municipios.js"></script>
+        <script>
+            document.getElementById('seccion1').addEventListener('submit', function(event) {
+              //event.preventDefault();  // Evita el envío por defecto
+              
+            });
+        </script>
+        
+    </main>
+  </body>
+</html>

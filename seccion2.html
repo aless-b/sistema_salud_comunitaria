@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sección 2</title>
+    <link rel="stylesheet" href="formato.css" />
+  </head>
+  <body>
+    <main>
+        <h1>Sección 2</h1>
+        <h2>Saneamiento Básico</h2>
+        <form id="seccion2_hogar" action="/guardar_hogar" method="post">
+          <fieldset>
+            <legend>Hogar</legend>
+            <label for="dormitorios">Número de dormitorios: <input id="dormitorios" name="dormitorios" type="number" required/></label>
+            <label for="habitaciones">Número de habitaciones <input id="habitaciones" name="habitaciones" type="number" required></label>
+            <label for="ventanas">Número de ventanas <input id="ventanas" name="ventanas" type="number" required></label>
+            
+            <label for="cocina_separada">Cocina separada:
+              <select id="cocina_separada" name="cocina_separada" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="SI">SI</option>
+                  <option value="NO">NO</option>
+              </select>
+            </label>
+
+            <label for="piso">Tipo de piso:
+              <select id="piso" name="piso" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="VITRO PISO">VITRO PISO</option>
+                  <option value="MOSAICO">MOSAICO</option>
+                  <option value="FIRME">FIRME</option>
+                  <option value="LADRILLO">LADRILLO</option>
+                  <option value="TIERRA">TIERRA</option>
+                  <option value="OTRO">OTRO</option>
+                  <option value="MAS DE UNO">MAS DE UNO</option>
+              </select>
+            </label>
+
+            <label for="pared">Tipo de pared:
+              <select id="pared" name="pared" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="BLOC">BLOC</option>
+                  <option value="LADRILLO">LADRILLO</option>
+                  <option value="ADOBE">ADOBE</option>
+                  <option value="MADERA">MADERA</option>
+                  <option value="CARTON">CARTON</option>
+                  <option value="OTRO">OTRO</option>
+                  <option value="MAS DE UNO">MAS DE UNO</option>
+              </select>
+            </label>
+
+            <label for="techo">Tipo de techo:
+              <select id="techo" name="techo" required>
+                  <option value="">(seleccione uno)</option>
+                  <option value="CONCRETO">CONCRETO</option>
+                  <option value="TEJA">TEJA</option>
+                  <option value="LADRILLO">LADRILLO</option>
+                  <option value="ASBESTO">ASBESTO</option>
+                  <option value="CARTON">CARTON</option>
+                  <option value="OTRO">OTRO</option>
+                  <option value="MAS DE UNO">MAS DE UNO</option>
+              </select>
+            </label>
+          </fieldset>
+          <button type="submit">Enviar</button>
+        </form>
+        <script>
+          document.getElementById('seccion2_hogar').addEventListener('submit', function(event) {
+              
+          });
+      </script>
+    </main>
+  </body>
+</html>

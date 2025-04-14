@@ -1,0 +1,115 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f4f9fc 20%, #d8f1fc, #c2ebfd);
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    background-color: #ffffff; 
+    padding: 20px; 
+    border-radius: 15px; 
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.1); 
+    text-align: center;
+    max-width: 600px; 
+    width: 90%; 
+}
+
+.container h1 {
+    color: #1a3b5d;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+p {
+    color: #555555;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Lista de enlaces */
+ul {
+    list-style: none; /* Elimina los puntos de la lista */
+    padding: 0;
+    margin: 0;
+}
+
+ul li {
+    margin-bottom: 10px; /* Espaciado entre los elementos de la lista */
+}
+
+ul li a {
+    display: inline-block;
+    width: 200px; /* Ancho fijo más amplio */
+    background-color: #74a1a8;
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    padding: 10px 0; /* Ajusta el alto de los botones */
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+ul li a:hover {
+    background-color: #f0c483;
+    color: #1a3b5d;
+    transform: scale(1.07);
+    border-color: #1a3b5d;
+}
+
+ul li a:active {
+    transform: scale(1);
+    box-shadow: inset 0px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Ajustes para dispositivos pequeños */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    ul li a {
+        width: 180px; /* Ajusta el ancho en pantallas pequeñas */
+        font-size: 0.9rem;
+    }
+    
+}
+
+/* Estilo para la sección del botón "Volver" */
+.back-button {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.back-button a {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #4caf50;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.back-button a:hover {
+    background-color: #388e3c;
+    transform: translateY(-2px);
+}
+
+.back-button a:active {
+    background-color: #2e7d32;
+    transform: translateY(0);
+}
