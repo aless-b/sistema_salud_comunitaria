@@ -1,3 +1,6 @@
+# Archivos de entorno
 .env
-node_modules
-package.json
+*.env
+
+# Dependencias
+node_modules/
