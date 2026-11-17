@@ -19,7 +19,7 @@ export default function AvisoPrivacidadModal({ isOpen, onClose }) {
             </div>
             <div>
               <span className="text-xs uppercase font-extrabold tracking-widest text-[#f0c483]">
-                Marco Legal y Normativo • LGPDPPSO
+                Marco Legal y Normativo • LFPDPPP / LGPDPPSO
               </span>
               <h2 className="text-xl sm:text-2xl font-bold leading-tight">
                 Aviso de Privacidad Integral
@@ -107,11 +107,12 @@ export default function AvisoPrivacidadModal({ isOpen, onClose }) {
           <section className="space-y-2 border-b border-slate-100 pb-5">
             <div className="flex items-center space-x-2 text-[#1a3b5d] font-bold text-base">
               <ShieldCheck className="w-5 h-5 text-[#74a1a8]" />
-              <h3>4. Fundamento Legal del Tratamiento</h3>
+              <h3>4. Fundamento Legal del Tratamiento (LFPDPPP y LGPDPPSO)</h3>
             </div>
             <p className="text-xs sm:text-sm text-slate-600">
-              El tratamiento de sus datos personales se fundamenta en los artículos 6° apartado A y 16 segundo párrafo de la Constitución Política de los Estados Unidos Mexicanos; 
-              artículos 3 fracción X, 16, 17, 18, 21, 26, 27 y 28 de la <strong>Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (LGPDPPSO)</strong>; 
+              El tratamiento y resguardo de sus datos personales y sensibles se fundamenta en los artículos 6° apartado A y 16 segundo párrafo de la Constitución Política de los Estados Unidos Mexicanos; 
+              artículos 3 (fracciones VI y X), 8, 9, 12, 13, 14, 15, 16 y 22 al 35 de la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong> y su Reglamento; 
+              los artículos 3 fracción X, 16, 17, 18, 21, 26, 27 y 28 de la <strong>Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (LGPDPPSO)</strong>; 
               la Ley de Protección de Datos Personales en Posesión de los Sujetos Obligados del Estado de Aguascalientes y sus Municipios; y la Norma Oficial Mexicana 
               <strong> NOM-004-SSA3-2012</strong>, del expediente clínico y práctica comunitaria de salud.
             </p>
