@@ -5,3 +5,7 @@
 # Dependencias
 node_modules/
 client/node_modules/
+
+# Temporales y scratch
+scratch/
+
