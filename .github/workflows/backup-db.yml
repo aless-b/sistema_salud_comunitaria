@@ -1,0 +1,48 @@
+name: Respaldo Automatico Base de Datos MySQL
+
+on:
+  schedule:
+    # Ejecución diaria automática a las 03:00 UTC (21:00 CST)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup-mysql:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instalar cliente MySQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mysql-client
+
+      - name: Generar y cifrar respaldo (mysqldump + AES-256-CBC)
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_USER: ${{ secrets.DB_BACKUP_USER }}
+          DB_PASS: ${{ secrets.DB_BACKUP_PASS }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          FECHA=$(date -u +%Y%m%d_%H%M%S)
+          ARCHIVO="backup_${DB_NAME}_${FECHA}.sql.gz.enc"
+          mysqldump \
+            --host="$DB_HOST" \
+            --port="${DB_PORT:-3306}" \
+            --user="$DB_USER" \
+            --password="$DB_PASS" \
+            --single-transaction \
+            --routines \
+            --triggers \
+            --ssl-mode=REQUIRED \
+            "$DB_NAME" \
+            | gzip -9 \
+            | openssl enc -aes-256-cbc -salt -pbkdf2 -iter 100000 -pass env:BACKUP_PASSPHRASE -out "$ARCHIVO"
+          echo "BACKUP_FILE=$ARCHIVO" >> $GITHUB_ENV
+
+      - name: Subir respaldo cifrado con retención de 30 días
+        uses: actions/upload-artifact@v4
+        with:
+          name: mysql-backup-${{ github.run_number }}
+          path: ${{ env.BACKUP_FILE }}
+          retention-days: 30
