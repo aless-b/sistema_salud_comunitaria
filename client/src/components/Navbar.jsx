@@ -113,16 +113,27 @@ export default function Navbar({ currentView, setCurrentView }) {
 
             {/* Estado de Autenticación */}
             {isAuthenticated ? (
-              <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-2xl">
-                <div className="w-7 h-7 rounded-full bg-[#1a3b5d] text-[#f0c483] flex items-center justify-center font-bold text-xs">
-                  <User className="w-4 h-4" />
-                </div>
-                <div className="text-left hidden lg:block leading-tight">
-                  <div className="text-xs font-bold text-slate-800 truncate max-w-[130px]">
-                    {user?.nombre || user?.email}
+              <div className={`flex items-center space-x-2 border px-3 py-1.5 rounded-2xl transition ${
+                currentView === 'perfil'
+                  ? 'bg-sky-50 border-[#085a8d] ring-1 ring-[#085a8d]/30'
+                  : 'bg-slate-50 border-slate-200'
+              }`}>
+                <button
+                  type="button"
+                  onClick={() => setCurrentView('perfil')}
+                  title="Ver Mi Perfil"
+                  className="flex items-center space-x-2 text-left hover:opacity-80 transition cursor-pointer"
+                >
+                  <div className="w-7 h-7 rounded-full bg-[#1a3b5d] text-[#f0c483] flex items-center justify-center font-bold text-xs">
+                    <User className="w-4 h-4" />
                   </div>
-                  <div>{getRoleBadge(user?.rol)}</div>
-                </div>
+                  <div className="text-left hidden lg:block leading-tight">
+                    <div className="text-xs font-bold text-slate-800 truncate max-w-[130px]">
+                      {user?.nombre || user?.email}
+                    </div>
+                    <div>{getRoleBadge(user?.rol)}</div>
+                  </div>
+                </button>
                 <button
                   onClick={logout}
                   title="Cerrar Sesión"

@@ -102,6 +102,44 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
+  const updateProfile = async (nombre) => {
+    const res = await fetch('/auth/me', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({ nombre })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Error al actualizar perfil');
+    }
+
+    setUser(data.user);
+    localStorage.setItem('censo_user', JSON.stringify(data.user));
+    return data.user;
+  };
+
+  const changePassword = async (currentPassword, newPassword) => {
+    const res = await fetch('/auth/me/password', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({ currentPassword, newPassword })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Error al cambiar contraseña');
+    }
+
+    return data.message;
+  };
+
   const logout = () => {
     setToken(null);
     setUser(null);
@@ -119,6 +157,8 @@ export function AuthProvider({ children }) {
     isAlumno: user?.rol === 'alumno',
     login,
     register,
+    updateProfile,
+    changePassword,
     logout
   };
 

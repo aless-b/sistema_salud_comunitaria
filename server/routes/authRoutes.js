@@ -7,8 +7,10 @@ const authMiddleware = require('../middlewares/authMiddleware');
 router.post('/register', authController.register);
 router.post('/login', authController.login);
 
-// Rutas protegidas por JWT
+// Rutas protegidas por JWT (perfil propio)
 router.get('/me', authMiddleware.verifyToken, authController.me);
+router.put('/me', authMiddleware.verifyToken, authController.updateProfile);
+router.put('/me/password', authMiddleware.verifyToken, authController.changePassword);
 
 // Ruta protegida por JWT: Visualización de usuarios (profesores y administradores)
 router.get(

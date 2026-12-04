@@ -183,6 +183,92 @@ const authController = {
     });
   },
 
+  // Actualizar nombre del perfil propio
+  updateProfile: (req, res) => {
+    const nombre = (req.body.nombre || '').trim();
+    if (nombre.length < 2) {
+      return res.status(400).json({
+        success: false,
+        error: 'El nombre debe tener al menos 2 caracteres.'
+      });
+    }
+
+    Usuario.updateProfile(req.user.id, nombre, (err, result) => {
+      if (err) {
+        console.error('[authController:updateProfile] Error:', err);
+        return res.status(500).json({ success: false, error: 'Error al actualizar el perfil' });
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ success: false, error: 'Usuario no encontrado' });
+      }
+
+      Usuario.findById(req.user.id, (errFind, users) => {
+        if (errFind || !users || users.length === 0) {
+          return res.json({ success: true, message: 'Perfil actualizado', user: { ...req.user, nombre } });
+        }
+        res.json({
+          success: true,
+          message: 'Nombre actualizado exitosamente',
+          user: users[0]
+        });
+      });
+    });
+  },
+
+  // Cambiar contraseña propia verificando la contraseña actual
+  changePassword: async (req, res) => {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      if (!currentPassword || !newPassword) {
+        return res.status(400).json({
+          success: false,
+          error: 'Debes proporcionar la contraseña actual y la nueva contraseña.'
+        });
+      }
+
+      if (newPassword.length < 6) {
+        return res.status(400).json({
+          success: false,
+          error: 'La nueva contraseña debe tener al menos 6 caracteres.'
+        });
+      }
+
+      Usuario.findByIdWithPassword(req.user.id, async (err, users) => {
+        if (err) {
+          console.error('[authController:changePassword] Error:', err);
+          return res.status(500).json({ success: false, error: 'Error en la base de datos' });
+        }
+        if (!users || users.length === 0) {
+          return res.status(404).json({ success: false, error: 'Usuario no encontrado' });
+        }
+
+        const isMatch = await bcrypt.compare(currentPassword, users[0].password);
+        if (!isMatch) {
+          return res.status(401).json({
+            success: false,
+            error: 'La contraseña actual es incorrecta.'
+          });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        Usuario.updatePassword(req.user.id, hashedPassword, (errUpdate) => {
+          if (errUpdate) {
+            console.error('[authController:changePassword] Error al guardar:', errUpdate);
+            return res.status(500).json({ success: false, error: 'Error al actualizar la contraseña' });
+          }
+
+          res.json({
+            success: true,
+            message: 'Contraseña actualizada correctamente.'
+          });
+        });
+      });
+    } catch (error) {
+      console.error('[authController:changePassword] Excepción:', error);
+      res.status(500).json({ success: false, error: 'Error interno al cambiar la contraseña.' });
+    }
+  },
+
   // Listado de usuarios (Para profesores y admin)
   listUsers: (req, res) => {
     Usuario.getAll((err, users) => {

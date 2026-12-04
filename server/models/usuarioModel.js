@@ -60,6 +60,12 @@ const Usuario = {
     db.query(query, [id], callback);
   },
 
+  // Buscar usuario por ID incluyendo contraseña (para validación de cambio de clave)
+  findByIdWithPassword: (id, callback) => {
+    const query = 'SELECT id, nombre, email, password, rol, created_at FROM usuarios WHERE id = ? LIMIT 1';
+    db.query(query, [id], callback);
+  },
+
   // Registrar un nuevo usuario
   create: (userData, callback) => {
     const query = `
@@ -73,6 +79,18 @@ const Usuario = {
   getAll: (callback) => {
     const query = 'SELECT id, nombre, email, rol, created_at FROM usuarios ORDER BY created_at DESC';
     db.query(query, callback);
+  },
+
+  // Actualizar nombre del perfil propio
+  updateProfile: (id, nombre, callback) => {
+    const query = 'UPDATE usuarios SET nombre = ? WHERE id = ?';
+    db.query(query, [nombre, id], callback);
+  },
+
+  // Actualizar contraseña cifrada del usuario
+  updatePassword: (id, hashedPassword, callback) => {
+    const query = 'UPDATE usuarios SET password = ? WHERE id = ?';
+    db.query(query, [hashedPassword, id], callback);
   },
 
   // Actualizar rol de un usuario (exclusivo admin)
