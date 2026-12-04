@@ -25,7 +25,6 @@ export default function Login({ onLoginSuccess }) {
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [rol, setRol] = useState('alumno');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,7 +33,7 @@ export default function Login({ onLoginSuccess }) {
 
     try {
       if (isRegisterMode) {
-        await register(nombre, email, password, rol);
+        await register(nombre, email, password, 'alumno');
       } else {
         await login(email, password);
       }
@@ -179,35 +178,11 @@ export default function Login({ onLoginSuccess }) {
             </div>
 
             {isRegisterMode && (
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                  Rol en el Sistema *
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: 'alumno', label: 'Alumno', icon: GraduationCap },
-                    { id: 'profesor', label: 'Profesor', icon: Briefcase },
-                    { id: 'admin', label: 'Admin', icon: ShieldCheck },
-                  ].map((r) => {
-                    const Icon = r.icon;
-                    const isSelected = rol === r.id;
-                    return (
-                      <button
-                        key={r.id}
-                        type="button"
-                        onClick={() => setRol(r.id)}
-                        className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-bold transition ${
-                          isSelected
-                            ? 'bg-sky-50 border-[#085a8d] text-[#085a8d] shadow-sm'
-                            : 'border-slate-200 hover:bg-slate-50 text-slate-600'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4 mb-1" />
-                        <span>{r.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 flex items-start gap-2.5 text-xs text-[#1a3b5d]">
+                <GraduationCap className="w-4 h-4 text-[#085a8d] flex-shrink-0 mt-0.5" />
+                <span>
+                  Las cuentas nuevas se crean con el rol <strong>Alumno</strong>. Un administrador puede asignar el rol de <em>Profesor</em> o <em>Administrador</em> desde el panel de Usuarios.
+                </span>
               </div>
             )}
 

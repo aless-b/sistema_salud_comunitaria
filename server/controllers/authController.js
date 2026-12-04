@@ -6,10 +6,10 @@ const JWT_SECRET = process.env.JWT_SECRET || 'salud_comunitaria_jwt_secret_2026'
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h';
 
 const authController = {
-  // Registro de nuevos usuarios
+  // Registro público de nuevos usuarios (siempre con rol 'alumno')
   register: async (req, res) => {
     try {
-      const { nombre, email, password, rol } = req.body;
+      const { nombre, email, password } = req.body;
 
       // Validaciones básicas
       if (!nombre || !email || !password) {
@@ -26,15 +26,9 @@ const authController = {
         });
       }
 
-      // Validar rol permitido
-      const rolNormalizado = (rol || 'alumno').toLowerCase().trim();
-      const rolesPermitidos = ['alumno', 'profesor', 'admin'];
-      if (!rolesPermitidos.includes(rolNormalizado)) {
-        return res.status(400).json({
-          success: false,
-          error: `Rol inválido. Los roles permitidos son: ${rolesPermitidos.join(', ')}.`
-        });
-      }
+      // Por seguridad, todo registro público se crea como 'alumno';
+      // solo un administrador puede promover a 'profesor' o 'admin'.
+      const rolNormalizado = 'alumno';
 
       const emailNormalizado = email.toLowerCase().trim();
 
