@@ -1,0 +1,22 @@
+# Dependencias locales (se reinstalan limpias dentro del contenedor)
+node_modules/
+client/node_modules/
+client/dist/
+
+# Secretos, entorno y certificados (nunca deben entrar a la imagen)
+.env
+*.env
+!.env.example
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+
+# Control de versiones, documentación y temporales
+.git/
+.gitignore
+docs/
+scratch/
+README.md
+*.log
