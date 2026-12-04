@@ -1,4 +1,8 @@
 const db = require('../config/db');
+const { encrypt, decryptRows } = require('../utils/crypto');
+
+// Campos de identificación y texto libre sensible cifrados en reposo (AES-256-GCM)
+const ENCRYPTED_FIELDS = ['nombre', 'ocupacion', 'otraAdiccion', 'lugarAccidente', 'lugarViolencia'];
 
 const Familiares = {
   createBatch: (familiares, callback) => {
@@ -16,13 +20,13 @@ const Familiares = {
 
     const values = familiares.map(familiar => [
       familiar.id_familiares,
-      familiar.nombre,
+      encrypt(familiar.nombre),
       familiar.edad,
       familiar.sexo,
       familiar.parentesco,
       familiar.escolaridad, 
       familiar.estadoCivil, 
-      familiar.ocupacion, 
+      encrypt(familiar.ocupacion), 
       familiar.cartillaVacunacion, 
       familiar.covid1, 
       familiar.covid2, 
@@ -49,7 +53,7 @@ const Familiares = {
       familiar.alcohol,
       familiar.drogas,
       familiar.automedica,
-      familiar.otraAdiccion,
+      encrypt(familiar.otraAdiccion),
       familiar.nutricion,
       familiar.desparasitacion,
       familiar.embarazada,
@@ -61,8 +65,8 @@ const Familiares = {
       familiar.metodoPlan,
       familiar.its,
       familiar.accidente,
-      familiar.lugarAccidente,
-      familiar.lugarViolencia,
+      encrypt(familiar.lugarAccidente),
+      encrypt(familiar.lugarViolencia),
       familiar.id
     ]);
 
@@ -71,7 +75,7 @@ const Familiares = {
 
   getLatestIdPf: (callback) => {
     const query = 'SELECT * FROM familiares ORDER BY id_familiares DESC LIMIT 1';
-    db.query(query, callback);
+    db.query(query, (err, rows) => callback(err, err ? rows : decryptRows(rows, ENCRYPTED_FIELDS)));
   },
 
   getImcPromedio: (callback) => {

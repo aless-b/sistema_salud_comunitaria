@@ -8,6 +8,7 @@
     "server": "node index.js",
     "client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
+    "encrypt-existing": "node server/scripts/encryptExisting.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [

@@ -1,4 +1,5 @@
 const db = require('../config/db');
+const { encrypt, decryptRows } = require('../utils/crypto');
 
 const Mortalidad = {
   createBatch: (personasFallecidas, callback) => {
@@ -6,7 +7,7 @@ const Mortalidad = {
     const values = personasFallecidas.map(persona => [
       persona.edadFallecido,
       persona.sexoFallecido,
-      persona.causaFallecido,
+      encrypt(persona.causaFallecido),
       persona.id
     ]);
     db.query(query, [values], callback);
@@ -14,7 +15,7 @@ const Mortalidad = {
 
   getAll: (callback) => {
     const query = 'SELECT * FROM mortalidad';
-    db.query(query, callback);
+    db.query(query, (err, rows) => callback(err, err ? rows : decryptRows(rows, ['causaFallecido'])));
   },
 
   getByEstado: (callback) => {

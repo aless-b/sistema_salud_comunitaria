@@ -6,14 +6,38 @@ require('dotenv').config();
 const app = express();
 const routes = require('./routes');
 const Usuario = require('./models/usuarioModel');
+const { ensureEncryptedColumns } = require('./config/encryptionMigration');
+
+// Confiar en el primer proxy (Nginx, Cloudflare, Render, etc.) para detectar HTTPS
+app.set('trust proxy', 1);
+
+// Cabeceras de seguridad y redirección HTTPS opcional en tránsito
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  if (isHttps || process.env.FORCE_HTTPS === 'true') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+
+  if (process.env.FORCE_HTTPS === 'true' && !isHttps) {
+    return res.redirect(301, `https://${req.headers.host}${req.originalUrl}`);
+  }
+  next();
+});
 
 // Middlewares
 app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Inicialización de la tabla de usuarios con encriptación y roles
+// Inicialización de la tabla de usuarios y columnas cifradas (AES-256-GCM)
 Usuario.initTable();
+ensureEncryptedColumns().catch((err) => {
+  console.error('⚠️ [BD] No se pudieron verificar columnas cifradas:', err.message);
+});
 
 // Logging sencillo en desarrollo
 app.use((req, res, next) => {

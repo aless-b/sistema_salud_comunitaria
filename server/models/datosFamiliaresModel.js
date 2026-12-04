@@ -1,7 +1,12 @@
 const db = require('../config/db');
+const { encryptFields, decryptRows } = require('../utils/crypto');
+
+// Campos con datos de identificación/domicilio cifrados en reposo (AES-256-GCM)
+const ENCRYPTED_FIELDS = ['responsable', 'calle', 'exterior', 'manzana', 'religion', 'lugar_emigrados', 'motivo'];
 
 const DatosFamiliares = {
-  create: (data, callback) => {
+  create: (rawData, callback) => {
+    const data = encryptFields(rawData, ENCRYPTED_FIELDS);
     const query = `
       INSERT INTO datos_familiares (
         jurisdiccion, responsable, estado, municipio, calle, exterior, manzana, conformacion, integrantes, procedencia, religion, ss, dinero, no_emigrados, lugar_emigrados, motivo
@@ -32,7 +37,7 @@ const DatosFamiliares = {
 
   getLatestId: (callback) => {
     const query = 'SELECT * FROM datos_familiares ORDER BY id DESC LIMIT 1';
-    db.query(query, callback);
+    db.query(query, (err, rows) => callback(err, err ? rows : decryptRows(rows, ENCRYPTED_FIELDS)));
   }
 };
 
