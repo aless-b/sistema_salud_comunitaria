@@ -6,6 +6,7 @@ require('dotenv').config();
 const app = express();
 const routes = require('./routes');
 const Usuario = require('./models/usuarioModel');
+const Visitas = require('./models/visitasModel');
 const { ensureEncryptedColumns } = require('./config/encryptionMigration');
 
 // Confiar en el primer proxy (Nginx, Cloudflare, Render, etc.) para detectar HTTPS
@@ -33,8 +34,9 @@ app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Inicialización de la tabla de usuarios y columnas cifradas (AES-256-GCM)
+// Inicialización de la tabla de usuarios, visitas de seguimiento y columnas cifradas (AES-256-GCM)
 Usuario.initTable();
+Visitas.initTable();
 ensureEncryptedColumns().catch((err) => {
   console.error('⚠️ [BD] No se pudieron verificar columnas cifradas:', err.message);
 });

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { 
   Building2, 
   FileText, 
+  ClipboardList,
   BarChart3, 
   Home, 
   ShieldCheck, 
@@ -19,15 +20,17 @@ export default function Navbar({ currentView, setCurrentView }) {
   let navItems = [];
 
   if (isAlumno) {
-    // Los alumnos solo pueden consultar el formulario
+    // Los alumnos capturan el censo y el control de visitas en campo
     navItems = [
-      { id: 'censo', label: 'Formulario de Censo', icon: FileText }
+      { id: 'censo', label: 'Formulario de Censo', icon: FileText },
+      { id: 'visitas', label: 'Control de Visitas', icon: ClipboardList }
     ];
   } else {
-    // Profesores y Administradores pueden ver Inicio, Formulario y Consultas
+    // Profesores y Administradores pueden ver Inicio, Formulario, Control de Visitas y Consultas
     navItems = [
       { id: 'home', label: 'Inicio', icon: Home },
       { id: 'censo', label: 'Captura de Censo', icon: FileText },
+      ...(isAuthenticated ? [{ id: 'visitas', label: 'Control de Visitas', icon: ClipboardList }] : []),
       { id: 'consultas', label: 'Consultas Avanzadas', icon: BarChart3 },
     ];
 

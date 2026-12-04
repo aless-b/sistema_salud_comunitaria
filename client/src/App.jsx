@@ -7,6 +7,7 @@ import ConsultasDashboard from './pages/consultas/ConsultasDashboard';
 import Login from './pages/Login';
 import UsuariosAdmin from './pages/UsuariosAdmin';
 import Perfil from './pages/Perfil';
+import ControlVisitas from './pages/ControlVisitas';
 import AvisoPrivacidadModal from './components/AvisoPrivacidadModal';
 import { ShieldCheck } from 'lucide-react';
 
@@ -17,10 +18,10 @@ function MainContent() {
   });
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
-  // Si el usuario es alumno, permitir únicamente el formulario de censo y su perfil
+  // Si el usuario es alumno, permitir únicamente el formulario de censo, control de visitas y su perfil
   React.useEffect(() => {
     if (isAuthenticated && isAlumno) {
-      if (currentView !== 'censo' && currentView !== 'perfil') {
+      if (currentView !== 'censo' && currentView !== 'visitas' && currentView !== 'perfil') {
         setCurrentView('censo');
       }
     }
@@ -45,6 +46,12 @@ function MainContent() {
           <CensoWizard
             onFinishToDashboard={!isAlumno ? () => setCurrentView('consultas') : null}
             onGoHome={!isAlumno ? () => setCurrentView('home') : null}
+          />
+        )}
+
+        {currentView === 'visitas' && isAuthenticated && (
+          <ControlVisitas
+            onBack={() => setCurrentView(isAlumno ? 'censo' : 'home')}
           />
         )}
 

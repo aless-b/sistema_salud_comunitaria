@@ -13,7 +13,8 @@ const p = db.promise();
 const ENCRYPTED_COLUMNS = {
   datos_familiares: { key: ['id'], cols: ['responsable', 'calle', 'exterior', 'manzana', 'religion', 'lugar_emigrados', 'motivo'] },
   familiares: { key: ['id_familiares'], cols: ['nombre', 'ocupacion', 'otraAdiccion', 'lugarAccidente', 'lugarViolencia'] },
-  mortalidad: { key: ['id', 'edadFallecido', 'sexoFallecido', 'causaFallecido'], cols: ['causaFallecido'] }
+  mortalidad: { key: ['id', 'edadFallecido', 'sexoFallecido', 'causaFallecido'], cols: ['causaFallecido'] },
+  visitas_seguimiento: { key: ['id'], cols: ['hallazgos', 'acciones_realizadas'] }
 };
 
 async function ensureEncryptedColumns() {

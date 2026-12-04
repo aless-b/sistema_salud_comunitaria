@@ -112,6 +112,7 @@ export default function Perfil({ onBack }) {
       badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
       permissions: [
         'Captura oficial de las 8 secciones del Censo Familiar en campo',
+        'Captura y seguimiento de Control de Visitas por hogar',
         'Acceso al Aviso de Privacidad y Consentimiento Informado'
       ]
     };

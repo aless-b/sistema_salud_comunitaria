@@ -2,6 +2,7 @@ import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { 
   FileText, 
+  ClipboardList,
   BarChart3, 
   ShieldCheck, 
   Users, 
@@ -70,6 +71,16 @@ export default function Home({ onNavigate }) {
               >
                 <BarChart3 className="w-5 h-5 text-[#f0c483]" />
                 <span>Consultas Avanzadas</span>
+              </button>
+            )}
+
+            {isAuthenticated && (
+              <button
+                onClick={() => onNavigate('visitas')}
+                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-sky-50 text-[#1a3b5d] border border-sky-200 font-bold text-sm sm:text-base shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <ClipboardList className="w-5 h-5 text-[#74a1a8]" />
+                <span>Control de Visitas</span>
               </button>
             )}
           </div>
