@@ -36,15 +36,19 @@ JOIN familiares f ON f.id_familiares = a.id_familiares
 UNION ALL
 SELECT
   'Pediátrico (0-9 años)' AS grupo,
-  COUNT(CASE WHEN p.bcg = 'Sí' AND p.hepatitis = 'Sí' AND p.hexavalente = 'Sí'
-              AND p.rotavirus = 'Sí' AND p.neumococo = 'Sí' AND p.influenza = 'Sí'
-              AND p.dpt = 'Sí' AND p.sabin = 'Sí' AND p.srp = 'Sí' THEN 1 END) AS esquema_completo,
+  COUNT(CASE WHEN p.bcg = 'Sí' AND p.hepatitisB = 'Sí' AND p.hexavalente1 = 'Sí'
+              AND p.hexavalente2 = 'Sí' AND p.hexavalente3 = 'Sí' AND p.hexavalente4 = 'Sí'
+              AND p.rotavirus1 = 'Sí' AND p.rotavirus2 = 'Sí'
+              AND p.neumococo1 = 'Sí' AND p.neumococo2 = 'Sí' AND p.neumococo3 = 'Sí'
+              AND p.influenza1 = 'Sí' AND p.influenza2 = 'Sí'
+              AND p.dpt = 'Sí' AND p.sabin = 'Sí' AND p.srp1 = 'Sí' AND p.srp2 = 'Sí'
+        THEN 1 END) AS esquema_completo,
   COUNT(*) AS total_evaluados
 FROM pediatrico p
 UNION ALL
 SELECT
   'Animales Domésticos' AS grupo,
-  SUM(CASE WHEN am.animales_vacunados = 'Sí' THEN 1 ELSE 0 END) AS esquema_completo,
+  SUM(CASE WHEN UPPER(am.animales_vacunados) = 'SI' OR am.animales_vacunados = 'Sí' THEN 1 ELSE 0 END) AS esquema_completo,
   COUNT(*) AS total_evaluados
 FROM animales_mascotas am;
 
@@ -73,15 +77,15 @@ GROUP BY df.estado, f.sexo, grupo_edad;
 CREATE OR REPLACE VIEW vw_bi_servicios_pobreza AS
 SELECT
   df.estado,
-  sb.agua AS fuente_agua,
-  sb.combustible AS tipo_combustible,
-  sb.excretas AS manejo_desechos,
-  COUNT(sb.id_servicios) AS total_hogares,
+  sb.fuente_agua AS fuente_agua,
+  sb.tipo_combustible AS tipo_combustible,
+  sb.desecho AS manejo_desechos,
+  COUNT(sb.id) AS total_hogares,
   SUM(CASE WHEN mb.pobreza = 'Sí' THEN 1 ELSE 0 END) AS casos_pobreza
 FROM servicios_basicos sb
 JOIN datos_familiares df ON df.id = sb.id
 LEFT JOIN morbilidad mb ON mb.id = sb.id
-GROUP BY df.estado, sb.agua, sb.combustible, sb.excretas;
+GROUP BY df.estado, sb.fuente_agua, sb.tipo_combustible, sb.desecho;
 
 -- 5. Seguimiento de visitas de control (sin hallazgos ni acciones clínicas)
 CREATE OR REPLACE VIEW vw_bi_seguimiento_visitas AS
