@@ -53,7 +53,7 @@ Proyecto/
 │   └── app.js                  # Instancia de Express, CORS y servicio de SPA
 │
 ├── index.js                    # Punto de entrada del servidor
-├── .env                        # Variables de entorno (DB, JWT_SECRET, PORT)
+├── .env.example                # Plantilla de variables de entorno (copiar a .env)
 └── package.json                # Configuración de scripts y dependencias raíz
 ```
 
@@ -73,10 +73,8 @@ Se integró una capa de seguridad con encriptación unidireccional y tokens JWT 
 | `rol` | `ENUM('alumno', 'profesor', 'admin') NOT NULL` | Rol asignado para control de acceso |
 | `created_at` | `TIMESTAMP DEFAULT CURRENT_TIMESTAMP` | Fecha y hora exacta de registro |
 
-### Cuentas Semilla de Demostración:
-* **Administrador**: `admin@salud.uaa.mx` | Contraseña: `Password123!`
-* **Profesor**: `profesor@salud.uaa.mx` | Contraseña: `Password123!`
-* **Alumno**: `alumno@salud.uaa.mx` | Contraseña: `Password123!`
+### Cuentas Iniciales (Opcional):
+Si la tabla `usuarios` está vacía y defines `SEED_DEFAULT_PASSWORD` en tu archivo `.env`, el servidor creará automáticamente tres cuentas iniciales (`admin@salud.uaa.mx`, `profesor@salud.uaa.mx` y `alumno@salud.uaa.mx`) usando esa contraseña.
 
 ---
 

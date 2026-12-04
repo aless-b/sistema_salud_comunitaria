@@ -1,8 +1,8 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const Usuario = require('../models/usuarioModel');
+const { getJwtSecret } = require('../middlewares/authMiddleware');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'salud_comunitaria_jwt_secret_2026';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h';
 
 const authController = {
@@ -73,7 +73,7 @@ const authController = {
               rol: rolNormalizado
             };
 
-            const token = jwt.sign(tokenPayload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+            const token = jwt.sign(tokenPayload, getJwtSecret(), { expiresIn: JWT_EXPIRES_IN });
 
             return res.status(201).json({
               success: true,
@@ -143,7 +143,7 @@ const authController = {
           rol: user.rol
         };
 
-        const token = jwt.sign(tokenPayload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+        const token = jwt.sign(tokenPayload, getJwtSecret(), { expiresIn: JWT_EXPIRES_IN });
 
         return res.json({
           success: true,

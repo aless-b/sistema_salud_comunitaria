@@ -22,11 +22,16 @@ const Usuario = {
       }
       console.log('✅ [BD] Tabla `usuarios` verificada / lista.');
 
-      // Sembrar usuarios de prueba iniciales si la tabla está vacía
+      // Sembrar usuarios iniciales solo si SEED_DEFAULT_PASSWORD está definida en .env
       db.query('SELECT COUNT(*) as count FROM usuarios', async (errCount, results) => {
         if (!errCount && results[0]?.count === 0) {
+          const defaultPwd = process.env.SEED_DEFAULT_PASSWORD;
+          if (!defaultPwd) {
+            console.log('ℹ️ [BD] Tabla usuarios vacía. Define SEED_DEFAULT_PASSWORD en .env para sembrar cuentas iniciales.');
+            return;
+          }
           try {
-            const hashedDefaultPassword = await bcrypt.hash('Password123!', 10);
+            const hashedDefaultPassword = await bcrypt.hash(defaultPwd, 10);
             const seedQuery = `
               INSERT INTO usuarios (nombre, email, password, rol) VALUES
               ('Administrador General', 'admin@salud.uaa.mx', ?, 'admin'),
@@ -37,7 +42,7 @@ const Usuario = {
               if (errSeed) {
                 console.error('⚠️ [BD] Error al sembrar usuarios iniciales:', errSeed.message);
               } else {
-                console.log('🌱 [BD] Usuarios iniciales sembrados (admin, profesor, alumno) con password: Password123!');
+                console.log('🌱 [BD] Usuarios iniciales sembrados (admin, profesor, alumno) usando SEED_DEFAULT_PASSWORD.');
               }
             });
           } catch (seedErr) {

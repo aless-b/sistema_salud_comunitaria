@@ -48,22 +48,6 @@ export default function Login({ onLoginSuccess }) {
     }
   };
 
-  // Relleno rápido para pruebas de demostración
-  const handleQuickFill = (roleType) => {
-    setIsRegisterMode(false);
-    setError(null);
-    if (roleType === 'admin') {
-      setEmail('admin@salud.uaa.mx');
-      setPassword('Password123!');
-    } else if (roleType === 'profesor') {
-      setEmail('profesor@salud.uaa.mx');
-      setPassword('Password123!');
-    } else {
-      setEmail('alumno@salud.uaa.mx');
-      setPassword('Password123!');
-    }
-  };
-
   return (
     <div className="min-h-[85vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md space-y-6">
@@ -204,36 +188,6 @@ export default function Login({ onLoginSuccess }) {
               )}
             </button>
           </form>
-
-          {/* Accesos Rápidos para Evaluación / Demostración */}
-          <div className="pt-4 border-t border-slate-100">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2.5">
-              Cuentas de Demostración Rápida
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickFill('admin')}
-                className="py-1.5 px-2 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 text-[11px] font-semibold border border-purple-200 transition"
-              >
-                Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickFill('profesor')}
-                className="py-1.5 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold border border-sky-200 transition"
-              >
-                Profesor
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickFill('alumno')}
-                className="py-1.5 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200 transition"
-              >
-                Alumno
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Nota de Seguridad */}
