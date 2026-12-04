@@ -29,20 +29,15 @@ app.use('/api', routes);
 const clientDistPath = path.join(__dirname, '../client/dist');
 app.use(express.static(clientDistPath));
 
-// Servir archivos estáticos del proyecto original como respaldo
-app.use(express.static(path.join(__dirname, '..')));
-
 // Fallback para SPA (Single Page Application de React)
 app.get('*', (req, res, next) => {
   // Si la petición es para una ruta de API o un archivo estático no encontrado, dejar pasar
   if (req.url.startsWith('/api') || req.url.startsWith('/auth') || path.extname(req.path)) {
     return next();
   }
-  const reactIndex = path.join(clientDistPath, 'index.html');
-  res.sendFile(reactIndex, (err) => {
+  res.sendFile(path.join(clientDistPath, 'index.html'), (err) => {
     if (err) {
-      // Si la build de React aún no está lista, servir el index.html original
-      res.sendFile(path.join(__dirname, '../index.html'));
+      res.status(503).send('Frontend no compilado. Ejecute: npm run build');
     }
   });
 });

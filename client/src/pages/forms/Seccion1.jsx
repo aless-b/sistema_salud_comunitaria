@@ -149,7 +149,7 @@ export default function Seccion1({ onComplete, initialData = {} }) {
             <UserCheck className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#1a3b5d]">1. Datos de Identificación</h3>
+            <h3 className="text-lg font-bold text-[#1a3b5d]">Sección 1: Datos de Identificación</h3>
             <p className="text-xs text-slate-500">Jurisdicción sanitaria y jefatura del hogar</p>
           </div>
         </div>
@@ -207,7 +207,7 @@ export default function Seccion1({ onComplete, initialData = {} }) {
             <MapPin className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#1a3b5d]">2. Ubicación y Estructura Familiar</h3>
+            <h3 className="text-lg font-bold text-[#1a3b5d]">Sección 1: Ubicación y Estructura Familiar</h3>
             <p className="text-xs text-slate-500">Domicilio, conformación de la unidad e ingresos</p>
           </div>
         </div>
@@ -415,7 +415,7 @@ export default function Seccion1({ onComplete, initialData = {} }) {
             <Globe2 className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#1a3b5d]">3. Fenómeno de Emigración</h3>
+            <h3 className="text-lg font-bold text-[#1a3b5d]">Sección 1: Fenómeno de Emigración</h3>
             <p className="text-xs text-slate-500">Familiares en el extranjero y motivos de traslado</p>
           </div>
         </div>
