@@ -20,8 +20,9 @@ export default function Navbar({ currentView, setCurrentView }) {
   let navItems = [];
 
   if (isAlumno) {
-    // Los alumnos capturan el censo y el control de visitas en campo
+    // Los alumnos acceden a Inicio, Formulario de Censo y Control de Visitas
     navItems = [
+      { id: 'home', label: 'Inicio', icon: Home },
       { id: 'censo', label: 'Formulario de Censo', icon: FileText },
       { id: 'visitas', label: 'Control de Visitas', icon: ClipboardList }
     ];
@@ -70,7 +71,7 @@ export default function Navbar({ currentView, setCurrentView }) {
         <div className="flex justify-between items-center h-16">
           {/* Logo y Nombre Institucional */}
           <div 
-            onClick={() => setCurrentView(isAlumno ? 'censo' : 'home')} 
+            onClick={() => setCurrentView('home')} 
             className="flex items-center space-x-3 cursor-pointer group"
           >
             <div className="w-10 h-10 rounded-xl bg-[#1a3b5d] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform duration-200">

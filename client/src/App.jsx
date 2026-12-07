@@ -13,17 +13,18 @@ import { ShieldCheck } from 'lucide-react';
 
 function MainContent() {
   const { isAuthenticated, isAlumno, isAdmin, isProfesor } = useAuth();
-  const [currentView, setCurrentView] = useState(() => {
-    return isAlumno ? 'censo' : 'home';
-  });
+  const [currentView, setCurrentView] = useState('home');
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
-  // Si el usuario es alumno, permitir únicamente el formulario de censo, control de visitas y su perfil
+  // Proteger vistas privadas y restringir módulos exclusivos de Profesor/Admin
   React.useEffect(() => {
-    if (isAuthenticated && isAlumno) {
-      if (currentView !== 'censo' && currentView !== 'visitas' && currentView !== 'perfil') {
-        setCurrentView('censo');
-      }
+    const protectedViews = ['censo', 'visitas', 'consultas', 'usuarios', 'perfil'];
+    if (!isAuthenticated && protectedViews.includes(currentView)) {
+      setCurrentView('login');
+      return;
+    }
+    if (isAuthenticated && isAlumno && (currentView === 'consultas' || currentView === 'usuarios')) {
+      setCurrentView('home');
     }
   }, [isAuthenticated, isAlumno, currentView]);
 
@@ -34,24 +35,24 @@ function MainContent() {
 
       {/* Contenido Principal Dinámico */}
       <main className="flex-1 pb-16">
-        {currentView === 'home' && !isAlumno && (
-          <Home onNavigate={(view) => setCurrentView(view)} />
+        {currentView === 'home' && (
+          <Home onNavigate={(view) => setCurrentView(isAuthenticated || view === 'home' ? view : 'login')} />
         )}
 
         {currentView === 'login' && (
-          <Login onLoginSuccess={() => setCurrentView(isAlumno ? 'censo' : 'home')} />
+          <Login onLoginSuccess={() => setCurrentView('home')} />
         )}
 
-        {currentView === 'censo' && (
+        {currentView === 'censo' && isAuthenticated && (
           <CensoWizard
             onFinishToDashboard={!isAlumno ? () => setCurrentView('consultas') : null}
-            onGoHome={!isAlumno ? () => setCurrentView('home') : null}
+            onGoHome={() => setCurrentView('home')}
           />
         )}
 
         {currentView === 'visitas' && isAuthenticated && (
           <ControlVisitas
-            onBack={() => setCurrentView(isAlumno ? 'censo' : 'home')}
+            onBack={() => setCurrentView('home')}
           />
         )}
 
@@ -69,7 +70,7 @@ function MainContent() {
 
         {currentView === 'perfil' && isAuthenticated && (
           <Perfil
-            onBack={() => setCurrentView(isAlumno ? 'censo' : 'home')}
+            onBack={() => setCurrentView('home')}
           />
         )}
       </main>
